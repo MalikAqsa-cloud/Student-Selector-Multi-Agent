@@ -17,3 +17,30 @@ env/
 # IDE
 .vscode/
 .idea/
+
+# Large files and databases
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+*.mp4
+*.avi
+*.mov
+*.wmv
+*.flv
+*.webm
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+
+# Model files and large data
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.model
+*.bin
+*.weights
