@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Create Quiz Topic</h1>
+        
+        <form method="POST" class="space-y-6">
+            {{ form.hidden_tag() }}
+            
+            <div>
+                <label for="topic_name" class="block text-sm font-medium text-gray-700 mb-2">
+                    Topic Name
+                </label>
+                {{ form.topic_name(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500") }}
+                {% if form.topic_name.errors %}
+                    <div class="text-red-600 text-sm mt-1">
+                        {% for error in form.topic_name.errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 mb-2">
+                    Description
+                </label>
+                {{ form.description(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500", rows="4") }}
+                {% if form.description.errors %}
+                    <div class="text-red-600 text-sm mt-1">
+                        {% for error in form.description.errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="flex justify-between">
+                <a href="{{ url_for('admin_dashboard') }}" 
+                   class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Cancel
+                </a>
+                {{ form.submit(class="px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500") }}
+            </div>
+        </form>
+        
+        <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+            <h3 class="font-medium text-blue-900 mb-2">How Quiz Generation Works:</h3>
+            <ol class="text-sm text-blue-800 space-y-1">
+                <li>1. Create a topic with a clear description</li>
+                <li>2. The AI will generate 10 multiple-choice questions</li>
+                <li>3. Questions will be challenging but fair</li>
+                <li>4. Students can then take the quiz</li>
+                <li>5. Results will be used for selection</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

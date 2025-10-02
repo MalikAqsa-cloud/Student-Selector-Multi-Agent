@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Quiz Questions</h1>
+        
+        <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+            <h3 class="font-medium text-blue-900 mb-2">Topic ID: {{ topic_id }}</h3>
+            <p class="text-blue-800 text-sm">These are the generated quiz questions with correct answers.</p>
+        </div>
+        
+        <div class="space-y-8">
+            {% for question in questions %}
+                <div class="border rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">
+                        Question {{ loop.index }}: {{ question.question }}
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        {% for option in question.options %}
+                            <div class="flex items-center space-x-3">
+                                <div class="flex-shrink-0">
+                                    {% if loop.index0 == question.correct_answer %}
+                                        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-check text-green-600 text-sm"></i>
+                                        </div>
+                                    {% else %}
+                                        <div class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center">
+                                            <span class="text-gray-600 text-sm">{{ loop.index }}</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <span class="text-gray-700 {% if loop.index0 == question.correct_answer %}font-medium text-green-800{% endif %}">
+                                    {{ option }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mt-4 p-3 bg-gray-50 rounded">
+                        <h4 class="font-medium text-gray-900 mb-1">Explanation:</h4>
+                        <p class="text-sm text-gray-700">{{ question.explanation }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="mt-8 flex justify-between">
+            <a href="{{ url_for('admin_dashboard') }}" 
+               class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Dashboard
+            </a>
+            
+            <button onclick="window.print()" 
+                    class="px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <i class="fas fa-print mr-2"></i>
+                Print Questions
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+    
+    .bg-white {
+        box-shadow: none !important;
+    }
+    
+    .border {
+        border: 1px solid #000 !important;
+    }
+}
+</style>
+{% endblock %}
+
+

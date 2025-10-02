@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Quiz</h1>
+        
+        <form method="POST" action="{{ url_for('submit_quiz', student_id=student_id) }}">
+            <input type="hidden" name="topic_id" value="{{ topic_id }}">
+            
+            <div class="space-y-8">
+                {% for question in questions %}
+                    <div class="border rounded-lg p-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">
+                            Question {{ loop.index }}: {{ question.question }}
+                        </h3>
+                        
+                        <div class="space-y-3">
+                            {% for option in question.options %}
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="radio" 
+                                           name="question_{{ question.id }}" 
+                                           value="{{ loop.index0 }}" 
+                                           class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                    <span class="text-gray-700">{{ option }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="mt-8 flex justify-between">
+                <a href="{{ url_for('student_dashboard', student_id=student_id) }}" 
+                   class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Cancel
+                </a>
+                <button type="submit" 
+                        class="px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Submit Quiz
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Add form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    const questions = {{ questions|length }};
+    let answered = 0;
+    
+    for (let i = 0; i < questions; i++) {
+        const questionName = 'question_{{ questions[0].id }}'.replace('{{ questions[0].id }}', '{{ questions[i].id }}');
+        if (document.querySelector(`input[name="${questionName}"]:checked`)) {
+            answered++;
+        }
+    }
+    
+    if (answered < questions) {
+        e.preventDefault();
+        alert(`Please answer all ${questions} questions before submitting.`);
+    }
+});
+
+// Auto-save progress (optional)
+let autoSaveTimeout;
+document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener('change', function() {
+        clearTimeout(autoSaveTimeout);
+        autoSaveTimeout = setTimeout(() => {
+            // Auto-save logic could go here
+            console.log('Progress auto-saved');
+        }, 2000);
+    });
+});
+</script>
+{% endblock %}
+
+
